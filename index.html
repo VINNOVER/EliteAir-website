@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EliteAir | Private Jet Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0a1a2d;
+            --secondary: #c19a6b;
+            --accent: #1e3a5c;
+            --light: #f5f7fa;
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            --success: #4CAF50;
+            --error: #f44336;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #0a1a2d 0%, #1a2b3c 100%);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            background: rgba(10, 26, 45, 0.85);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--light);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--secondary);
+            margin-left: 5px;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 40px;
+        }
+
+        nav ul li a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            padding: 8px 0;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--secondary);
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, var(--secondary), #d4af37);
+            color: var(--primary);
+            border: none;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(193, 154, 107, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(193, 154, 107, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 650px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8rem;
+            font-weight: 600;
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: var(--secondary);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 35px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+            border-radius: 0 0 0 100px;
+            z-index: 1;
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 10%, transparent 50%);
+        }
+
+        /* Glassmorphism Cards */
+        .features {
+            padding: 100px 5%;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            border-radius: 20px;
+            padding: 40px 30px;
+            width: 30%;
+            min-width: 300px;
+            flex-grow: 1;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .glass-card i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 25px;
+        }
+
+        .glass-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .glass-card p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+
+        /* Location Section */
+        .locations {
+            padding: 100px 5%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .section-subtitle {
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 700px;
+            margin: 0 auto 60px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .location-cards {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .location-card {
+            background: var(--glass-bg);
+            border-radius: 20px;
+            padding: 30px;
+            width: 300px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+        }
+
+        .location-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .location-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .location-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .location-card p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, #0e2238, #0a1a2d);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            padding: 40px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            position: relative;
+            animation: modalFadeIn 0.4s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 28px;
+            color: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: var(--secondary);
+        }
+
+        .modal h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: var(--light);
+        }
+
+        .modal-subtitle {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: var(--light);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c19a6b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 15px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 18px 25px;
+            background: linear-gradient(45deg, var(--success), #45a049);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 3000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast i {
+            font-size: 24px;
+        }
+
+        .toast.error {
+            background: linear-gradient(45deg, var(--error), #d32f2f);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(5, 15, 25, 0.95);
+            padding: 80px 5% 30px;
+            margin-top: 100px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+
+        .footer-column p {
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            transform: translateX(5px);
+        }
+
+        .footer-links i {
+            margin-right: 10px;
+            width: 20px;
+            color: var(--secondary);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background: var(--secondary);
+            color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1100px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 150px;
+            }
+
+            .hero-content {
+                max-width: 90%;
+            }
+
+            .hero-bg {
+                position: relative;
+                width: 100%;
+                height: 400px;
+                border-radius: 20px;
+                margin-top: 50px;
+            }
+
+            .hero-bg::before {
+                background: linear-gradient(0deg, var(--primary) 10%, transparent 100%);
+            }
+
+            nav ul {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .glass-card {
+                width: 100%;
+            }
+
+            .footer-column {
+                flex: 100%;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .modal-content {
+                padding: 30px 25px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .toast {
+                left: 20px;
+                right: 20px;
+                bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <a href="#" class="logo"><i class="fas fa-jet-fighter-up"></i>Elite<span>Air</span></a>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#locations">Locations</a></li>
+                <li><a href="#fleet">Fleet</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <button class="cta-button" id="bookFlightBtn">Book a Flight</button>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Experience <span>Luxury</span> In The Skies</h1>
+            <p>EliteAir offers premium private jet services to over 1,200 destinations worldwide. Experience unparalleled comfort, privacy, and convenience with our bespoke aviation solutions.</p>
+            <button class="cta-button" id="exploreFleetBtn">Explore Our Fleet</button>
+        </div>
+        <div class="hero-bg"></div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="services">
+        <div class="glass-card">
+            <i class="fas fa-globe"></i>
+            <h3>Global Coverage</h3>
+            <p>Access to over 1,200 airports worldwide, including exclusive private terminals for maximum privacy and convenience.</p>
+        </div>
+        <div class="glass-card">
+            <i class="fas fa-concierge-bell"></i>
+            <h3>Personalized Service</h3>
+            <p>Dedicated concierge service to handle every detail of your journey, from ground transportation to in-flight catering.</p>
+        </div>
+        <div class="glass-card">
+            <i class="fas fa-shield-alt"></i>
+            <h3>Safety & Privacy</h3>
+            <p>Industry-leading safety standards and complete discretion for high-profile clients and sensitive travel needs.</p>
+        </div>
+    </section>
+
+    <!-- Locations Section -->
+    <section class="locations" id="locations">
+        <h2 class="section-title">Popular Destinations</h2>
+        <p class="section-subtitle">From vibrant city hubs to exclusive island retreats, we provide seamless access to the world's most sought-after destinations.</p>
+        
+        <div class="location-cards">
+            <div class="location-card" data-location="new-york">
+                <img src="https://images.unsplash.com/photo-1546436836-4a6d91c5fe8f?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="New York">
+                <h4>New York, USA</h4>
+                <p>Access to Teterboro Airport (TEB) with VIP terminal services and expedited clearance.</p>
+                <button class="cta-button view-details-btn" data-location="New York" style="padding: 8px 20px; font-size: 14px;">View Details</button>
+            </div>
+            <div class="location-card" data-location="london">
+                <img src="https://images.unsplash.com/photo-1523531294919-4bcd7c65e216?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="London">
+                <h4>London, UK</h4>
+                <p>Preferred access to Farnborough Airport (FAB) with exclusive lounge facilities.</p>
+                <button class="cta-button view-details-btn" data-location="London" style="padding: 8px 20px; font-size: 14px;">View Details</button>
+            </div>
+            <div class="location-card" data-location="dubai">
+                <img src="https://images.unsplash.com/photo-1541336032412-2048a678540d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Dubai">
+                <h4>Dubai, UAE</h4>
+                <p>Direct access to Al Maktoum International (DWC) with luxury terminal services.</p>
+                <button class="cta-button view-details-btn" data-location="Dubai" style="padding: 8px 20px; font-size: 14px;">View Details</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Book Flight Modal -->
+    <div class="modal" id="bookFlightModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeBookModal">&times;</span>
+            <h2>Book a Private Flight</h2>
+            <p class="modal-subtitle">Complete the form below and our concierge team will contact you within 30 minutes.</p>
+            
+            <form id="bookingForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" class="form-control" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" class="form-control" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="departure">Departure City</label>
+                        <input type="text" id="departure" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="destination">Destination</label>
+                        <select id="destination" class="form-control" required>
+                            <option value="">Select Destination</option>
+                            <option value="New York">New York, USA</option>
+                            <option value="London">London, UK</option>
+                            <option value="Dubai">Dubai, UAE</option>
+                            <option value="Paris">Paris, France</option>
+                            <option value="Tokyo">Tokyo, Japan</option>
+                            <option value="Sydney">Sydney, Australia</option>
+                            <option value="Other">Other Destination</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="passengers">Passengers</label>
+                        <select id="passengers" class="form-control" required>
+                            <option value="1-2">1-2 Passengers</option>
+                            <option value="3-5">3-5 Passengers</option>
+                            <option value="6-9">6-9 Passengers</option>
+                            <option value="10+">10+ Passengers</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Travel Date</label>
+                        <input type="date" id="date" class="form-control" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="notes">Additional Notes</label>
+                    <textarea id="notes" class="form-control" rows="3" placeholder="Special requests, aircraft preferences, etc."></textarea>
+                </div>
+                
+                <button type="submit" class="cta-button" style="width: 100%; padding: 15px; margin-top: 10px;">Submit Booking Request</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Explore Fleet Modal -->
+    <div class="modal" id="exploreFleetModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeFleetModal">&times;</span>
+            <h2>Our Luxury Fleet</h2>
+            <p class="modal-subtitle">Select from our range of premium aircraft, each offering unparalleled comfort and performance.</p>
+            
+            <div class="fleet-options">
+                <div class="fleet-option" style="margin-bottom: 20px; padding: 20px; background: rgba(255,255,255,0.05); border-radius: 10px;">
+                    <h3 style="margin-bottom: 10px; color: var(--secondary);">Gulfstream G650</h3>
+                    <p style="color: rgba(255,255,255,0.7); margin-bottom: 15px;">Ultra-long range, up to 14 passengers. The pinnacle of luxury private travel.</p>
+                    <button class="cta-button select-fleet-btn" data-aircraft="Gulfstream G650" style="padding: 10px 20px; font-size: 14px;">Select This Aircraft</button>
+                </div>
+                
+                <div class="fleet-option" style="margin-bottom: 20px; padding: 20px; background: rgba(255,255,255,0.05); border-radius: 10px;">
+                    <h3 style="margin-bottom: 10px; color: var(--secondary);">Bombardier Global 7500</h3>
+                    <p style="color: rgba(255,255,255,0.7); margin-bottom: 15px;">Unmatched range and cabin size, perfect for intercontinental flights.</p>
+                    <button class="cta-button select-fleet-btn" data-aircraft="Bombardier Global 7500" style="padding: 10px 20px; font-size: 14px;">Select This Aircraft</button>
+                </div>
+                
+                <div class="fleet-option" style="padding: 20px; background: rgba(255,255,255,0.05); border-radius: 10px;">
+                    <h3 style="margin-bottom: 10px; color: var(--secondary);">Dassault Falcon 8X</h3>
+                    <p style="color: rgba(255,255,255,0.7); margin-bottom: 15px;">Exceptional performance with the largest cabin in its class.</p>
+                    <button class="cta-button select-fleet-btn" data-aircraft="Dassault Falcon 8X" style="padding: 10px 20px; font-size: 14px;">Select This Aircraft</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Location Details Modal -->
+    <div class="modal" id="locationDetailsModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeLocationModal">&times;</span>
+            <h2 id="locationModalTitle">Location Details</h2>
+            <p class="modal-subtitle" id="locationModalSubtitle">Complete information about this destination</p>
+            
+            <div id="locationModalContent">
+                <!-- Content will be dynamically inserted -->
+            </div>
+            
+            <button class="cta-button" id="bookThisDestinationBtn" style="width: 100%; padding: 15px; margin-top: 20px;">Book Flight to This Destination</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toastNotification">
+        <i class="fas fa-check-circle"></i>
+        <div>
+            <strong id="toastTitle">Success!</strong>
+            <p id="toastMessage">Your request has been submitted successfully.</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>EliteAir</h3>
+                <p>Providing exceptional private aviation experiences since 2005. Our commitment to luxury, safety, and personalized service sets us apart in the industry.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="#services"><i class="fas fa-chevron-right"></i> Services</a></li>
+                    <li><a href="#locations"><i class="fas fa-chevron-right"></i> Locations</a></li>
+                    <li><a href="#" id="footerFleetLink"><i class="fas fa-chevron-right"></i> Our Fleet</a></li>
+                    <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Info</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> 123 Aviation Way, Miami, FL 33126</a></li>
+                    <li><a href="tel:+18005551234"><i class="fas fa-phone"></i> +1 (800) 555-1234</a></li>
+                    <li><a href="mailto:info@eliteair.com"><i class="fas fa-envelope"></i> info@eliteair.com</a></li>
+                    <li><a href="#"><i class="fas fa-clock"></i> 24/7 Availability</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Newsletter</h3>
+                <p>Subscribe to our newsletter for exclusive offers and the latest in private aviation.</p>
+                <div style="margin-top: 20px;">
+                    <input type="email" id="newsletterEmail" placeholder="Your email address" style="width: 100%; padding: 12px 15px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: white; font-family: 'Montserrat', sans-serif;">
+                    <button class="cta-button" id="subscribeBtn" style="width: 100%; margin-top: 15px; padding: 12px;">Subscribe</button>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 EliteAir Private Jet Services. All rights reserved. | <a href="#" style="color: var(--secondary); text-decoration: none;">Privacy Policy</a> | <a href="#" style="color: var(--secondary); text-decoration: none;">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const bookFlightBtn = document.getElementById('bookFlightBtn');
+        const exploreFleetBtn = document.getElementById('exploreFleetBtn');
+        const bookFlightModal = document.getElementById('bookFlightModal');
+        const exploreFleetModal = document.getElementById('exploreFleetModal');
+        const locationDetailsModal = document.getElementById('locationDetailsModal');
+        const closeBookModal = document.getElementById('closeBookModal');
+        const closeFleetModal = document.getElementById('closeFleetModal');
+        const closeLocationModal = document.getElementById('closeLocationModal');
+        const bookingForm = document.getElementById('bookingForm');
+        const viewDetailsBtns = document.querySelectorAll('.view-details-btn');
+        const selectFleetBtns = document.querySelectorAll('.select-fleet-btn');
+        const bookThisDestinationBtn = document.getElementById('bookThisDestinationBtn');
+        const footerFleetLink = document.getElementById('footerFleetLink');
+        const subscribeBtn = document.getElementById('subscribeBtn');
+        const toastNotification = document.getElementById('toastNotification');
+        const toastTitle = document.getElementById('toastTitle');
+        const toastMessage = document.getElementById('toastMessage');
+
+        // Set minimum date to today for booking form
+        document.getElementById('date').min = new Date().toISOString().split('T')[0];
+
+        // Modal Functions
+        function openModal(modal) {
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modal) {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Toast Notification Function
+        function showToast(title, message, isError = false) {
+            toastTitle.textContent = title;
+            toastMessage.textContent = message;
+            
+            if (isError) {
+                toastNotification.classList.add('error');
+                toastNotification.querySelector('i').className = 'fas fa-exclamation-circle';
+            } else {
+                toastNotification.classList.remove('error');
+                toastNotification.querySelector('i').className = 'fas fa-check-circle';
+            }
+            
+            toastNotification.classList.add('show');
+            
+            setTimeout(() => {
+                toastNotification.classList.remove('show');
+            }, 5000);
+        }
+
+        // Event Listeners for Opening Modals
+        bookFlightBtn.addEventListener('click', () => openModal(bookFlightModal));
+        exploreFleetBtn.addEventListener('click', () => openModal(exploreFleetModal));
+        footerFleetLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            openModal(exploreFleetModal);
+        });
+
+        // Event Listeners for Closing Modals
+        closeBookModal.addEventListener('click', () => closeModal(bookFlightModal));
+        closeFleetModal.addEventListener('click', () => closeModal(exploreFleetModal));
+        closeLocationModal.addEventListener('click', () => closeModal(locationDetailsModal));
+
+        // Close modals when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === bookFlightModal) closeModal(bookFlightModal);
+            if (e.target === exploreFleetModal) closeModal(exploreFleetModal);
+            if (e.target === locationDetailsModal) closeModal(locationDetailsModal);
+        });
+
+        // View Location Details
+        viewDetailsBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const location = this.getAttribute('data-location');
+                const locationModalTitle = document.getElementById('locationModalTitle');
+                const locationModalSubtitle = document.getElementById('locationModalSubtitle');
+                const locationModalContent = document.getElementById('locationModalContent');
+                
+                locationModalTitle.textContent = `${location} Private Jet Services`;
+                locationModalSubtitle.textContent = `Complete details for private jet travel to ${location}`;
+                
+                // Set destination in booking form
+                document.getElementById('destination').value = location;
+                
+                // Dynamic content based on location
+                let content = '';
+                if (location === 'New York') {
+                    content = `
+                        <h3 style="margin-bottom: 15px; color: var(--secondary);">Key Features</h3>
+                        <ul style="color: rgba(255,255,255,0.8); margin-bottom: 20px; padding-left: 20px;">
+                            <li style="margin-bottom: 8px;">Access to Teterboro Airport (TEB), Westchester County Airport (HPN), and Morristown Airport (MMU)</li>
+                            <li style="margin-bottom: 8px;">VIP terminal services with private lounges</li>
+                            <li style="margin-bottom: 8px;">Expedited security and customs clearance</li>
+                            <li>Luxury ground transportation coordination</li>
+                        </ul>
+                        <h3 style="margin-bottom: 15px; color: var(--secondary);">Average Flight Times</h3>
+                        <p style="color: rgba(255,255,255,0.8); margin-bottom: 10px;">From London: 7 hours</p>
+                        <p style="color: rgba(255,255,255,0.8); margin-bottom: 10px;">From Los Angeles: 5 hours</p>
+                        <p style="color: rgba(255,255,255,0.8);">From Miami: 3 hours</p>
+                    `;
+                } else if (location === 'London') {
+                    content = `
+                        <h3 style="margin-bottom: 15px; color: var(--secondary);">Key Features</h3>
+                        <ul style="color: rgba(255,255,255,0.8); margin-bottom: 20px; padding-left: 20px;">
+                            <li style="margin-bottom: 8px;">Preferred access to Farnborough Airport (FAB), London Luton (LTN), and Biggin Hill (BQH)</li>
+                            <li style="margin-bottom: 8px;">Exclusive lounge facilities with fine dining</li>
+                            <li style="margin-bottom: 8px;">Dedicated concierge for London arrangements</li>
+                            <li>Helicopter transfers available to central London</li>
+                        </ul>
+                        <h3 style="margin-bottom: 15px; color: var(--secondary);">Average Flight Times</h3>
+                        <p style="color: rgba(255,255,255,0.8); margin-bottom: 10px;">From New York: 7 hours</p>
+                        <p style="color: rgba(255,255,255,0.8); margin-bottom: 10px;">From Dubai: 7 hours</p>
+                        <p style="color: rgba(255,255,255,0.8);">From Paris: 1 hour</p>
+                    `;
+                } else if (location === 'Dubai') {
+                    content = `
+                        <h3 style="margin-bottom: 15px; color: var(--secondary);">Key Features</h3>
+                        <ul style="color: rgba(255,255,255,0.8); margin-bottom: 20px; padding-left: 20px;">
+                            <li style="margin-bottom: 8px;">Direct access to Al Maktoum International (DWC) and Dubai International (DXB) private terminals</li>
+                            <li style="margin-bottom: 8px;">Luxury terminal services with spa facilities</li>
+                            <li style="margin-bottom: 8px;">Expedited UAE visa processing assistance</li>
+                            <li>Chauffeur services with luxury vehicle fleet</li>
+                        </ul>
+                        <h3 style="margin-bottom: 15px; color: var(--secondary);">Average Flight Times</h3>
+                        <p style="color: rgba(255,255,255,0.8); margin-bottom: 10px;">From London: 7 hours</p>
+                        <p style="color: rgba(255,255,255,0.8); margin-bottom: 10px;">From Mumbai: 3 hours</p>
+                        <p style="color: rgba(255,255,255,0.8);">From Singapore: 7 hours</p>
+                    `;
+                }
+                
+                locationModalContent.innerHTML = content;
+                openModal(locationDetailsModal);
+            });
+        });
+
+        // Select Aircraft from Fleet
+        selectFleetBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const aircraft = this.getAttribute('data-aircraft');
+                closeModal(exploreFleetModal);
+                openModal(bookFlightModal);
+                showToast('Aircraft Selected', `You've selected the ${aircraft}. Complete your booking details below.`);
+            });
+        });
+
+        // Book This Destination Button
+        bookThisDestinationBtn.addEventListener('click', () => {
+            closeModal(locationDetailsModal);
+            openModal(bookFlightModal);
+        });
+
+        // Booking Form Submission
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const departure = document.getElementById('departure').value;
+            const destination = document.getElementById('destination').value;
+            const passengers = document.getElementById('passengers').value;
+            const date = document.getElementById('date').value;
+            const notes = document.getElementById('notes').value;
+            
+            // In a real application, you would send this data to a server
+            // For demo purposes, we'll simulate a successful booking
+            console.log('Booking Request:', {
+                firstName,
+                lastName,
+                email,
+                phone,
+                departure,
+                destination,
+                passengers,
+                date,
+                notes
+            });
+            
+            // Show success message
+            showToast('Booking Request Submitted', 'Our concierge team will contact you within 30 minutes to confirm your private flight.');
+            
+            // Close modal and reset form
+            closeModal(bookFlightModal);
+            this.reset();
+            
+            // Set minimum date again after reset
+            document.getElementById('date').min = new Date().toISOString().split('T')[0];
+        });
+
+        // Newsletter Subscription
+        subscribeBtn.addEventListener('click', function() {
+            const email = document.getElementById('newsletterEmail').value;
+            
+            if (!email || !email.includes('@')) {
+                showToast('Invalid Email', 'Please enter a valid email address.', true);
+                return;
+            }
+            
+            // In a real application, you would send this to a server
+            console.log('Newsletter subscription:', email);
+            
+            // Show success message
+            showToast('Subscribed Successfully', 'Thank you for subscribing to the EliteAir newsletter.');
+            
+            // Clear input
+            document.getElementById('newsletterEmail').value = '';
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                
+                // Skip if it's just "#"
+                if (href === '#' || href === '#!') {
+                    e.preventDefault();
+                    return;
+                }
+                
+                // Handle internal anchor links
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    
+                    const targetId = href;
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Add active state to navigation links on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav ul li a');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                if (window.pageYOffset >= sectionTop && window.pageYOffset < sectionTop + sectionHeight) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSection}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Glassmorphism card hover effects enhancement
+        document.querySelectorAll('.glass-card, .location-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.backdropFilter = 'blur(15px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.backdropFilter = 'blur(10px)';
+            });
+        });
+
+        // Initialize with a welcome message after page load
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                showToast('Welcome to EliteAir', 'Explore our luxury private jet services and destinations.');
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
